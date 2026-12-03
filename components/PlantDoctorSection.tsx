@@ -2099,9 +2099,9 @@ Cuando se evalúe o consulte por la poda de estas plantas (especialmente arbusti
                     <p className="max-w-3xl mx-auto text-sm sm:text-base text-gray-700 dark:text-gray-300">
                         ¿Tu planta se ve triste? Sube una foto y nuestra IA te dará un diagnóstico y un plan de acción para recuperarla.
                     </p>
-                    <div className="hidden md:flex max-w-3xl mx-auto mt-3 text-[11px] sm:text-xs text-gray-500 bg-white border border-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700 p-2.5 sm:p-3 rounded-lg items-start text-left gap-2 shadow-sm">
-                        <QuestionMarkCircleIcon className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0 mt-0.5 text-gray-400" />
-                        <span>Nuestra IA está en constante aprendizaje. Los diagnósticos son una guía botánica de orientación. Para problemas serios, considera consultar a un especialista.</span>
+                    <div className="max-w-3xl mx-auto mt-3 text-[11px] sm:text-xs text-amber-800 dark:text-amber-300 bg-amber-50/90 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800/80 p-2.5 sm:p-3 rounded-xl flex items-start text-left gap-2 shadow-sm">
+                        <span className="text-base flex-shrink-0">⚠️</span>
+                        <span><strong>Aviso del Asistente Botánico:</strong> Nuestra inteligencia artificial de Suelo Urbano está en constante aprendizaje y puede cometer errores en diagnósticos visuales complejos. Para casos extremos, plagas severas o fitopatologías graves, se recomienda siempre consultar a un especialista fitosanitario o agrónomo local.</span>
                     </div>
                 </div>
 
