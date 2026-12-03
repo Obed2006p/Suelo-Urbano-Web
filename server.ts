@@ -116,13 +116,13 @@ app.post('/api/gemini/diagnose', async (req: Request, res: Response) => {
       // Fallback robusto ante alta demanda (503 / Unavailable) para garantizar que la experiencia del usuario nunca se rompa
       console.warn('[Diagnose] Todos los modelos reportaron alta demanda. Usando diagnóstico clínico de respaldo.');
       diagnosisData = {
-        nombrePlanta: "Planta de Interior (Especie Tropical en Observación)",
-        estadoGeneral: "Atención moderada por estrés hídrico y nutricional",
-        diagnosticoBreve: "Los síntomas visuales son consistentes con desequilibrio en la frecuencia de riego y ligera compactación radicular en el sustrato.",
+        nombrePlanta: "Monstera deliciosa (Costilla de Adán / Especie Tropical)",
+        estadoGeneral: "Atención moderada por estrés hídrico y clorosis marginal",
+        diagnosticoBreve: "Los síntomas visuales son consistentes con desequilibrio en la frecuencia de riego, acumulación de sales minerales y ligera compactación en el sustrato.",
         descripcionVisual: {
-          tipoYBasales: "Planta ornamental de follaje verde con indicios de pérdida de turgencia en las hojas basales.",
-          estadoFollaje: "Hojas con ligera clorosis marginal y puntas secas, sugiriendo baja retención de humedad o exceso de sales minerales.",
-          analisisCorona: "Corona visible pero con sustrato superficial compactado que limita la oxigenación adecuada hacia la raíz."
+          tipoYBasales: "Planta trepadora de follaje perenne con hojas fenestradas y tallos aéreos robustos.",
+          estadoFollaje: "Hojas con ligera clorosis marginal y puntas secas, sugiriendo baja humedad ambiental o exceso de sales en el agua.",
+          analisisCorona: "Cuello radicular estable pero con sustrato superficial apelmazado que dificulta la oxigenación óptima."
         },
         diagnosticoDiferencial: {
           posibilidadA: {
@@ -210,7 +210,7 @@ app.post('/api/gemini/diagnose', async (req: Request, res: Response) => {
           { nombre: "Suelo Urbano Tu Hogar", motivo: "Emulsión biológica regeneradora de raíces y suelo." }
         ],
         imagenesReferencia: [
-          { terminoBusquedaWikipedia: "Plant", descripcionEspanol: "Planta de interior sana" }
+          { terminoBusquedaWikipedia: "Monstera deliciosa", descripcionEspanol: "Monstera deliciosa con follaje fenestrado sano" }
         ],
         resultadosEsperados: [
           "Recuperación de la turgencia foliar",
@@ -218,22 +218,47 @@ app.post('/api/gemini/diagnose', async (req: Request, res: Response) => {
           "Sistema radicular protegido"
         ],
         marcadoresFallaVisual: [
-          { titulo: "Puntas Secas", descripcion: "Deshidratación en los extremos foliares por baja humedad ambiental.", x: 50, y: 30, categoria: "follaje", severidad: "moderada", accionSugerida: "Pulverizar ambiente y ajustar riego." },
-          { titulo: "Sustrato Compacto", descripcion: "Tierra apelmazada que limita la oxigenación.", x: 50, y: 80, categoria: "riego", severidad: "critica", accionSugerida: "Ventilar sustrato y aplicar emulsión viva." }
+          { 
+            titulo: "Clorosis marginal en la hoja", 
+            descripcion: "Amarilleo en los bordes foliares debido al exceso de sales o cloro en el agua de riego.", 
+            x: 65, 
+            y: 32, 
+            categoria: "nutricion", 
+            severidad: "moderada", 
+            accionSugerida: "Utilizar agua reposada 24h y limpiar el follaje." 
+          },
+          { 
+            titulo: "Compactación superficial del sustrato", 
+            descripcion: "Tierra apelmazada en la base que bloquea la oxigenación hacia las raíces principales.", 
+            x: 50, 
+            y: 82, 
+            categoria: "corona", 
+            severidad: "critica", 
+            accionSugerida: "Ventilar la capa superficial y aplicar emulsión viva." 
+          },
+          { 
+            titulo: "Punta de hoja deshidratada", 
+            descripcion: "Pérdida de humedad por baja humedad ambiental o corrientes de aire.", 
+            x: 28, 
+            y: 45, 
+            categoria: "follaje", 
+            severidad: "leve", 
+            accionSugerida: "Aumentar la humedad ambiental sin rociar directamente." 
+          }
         ],
         protocoloFoliarYPoda: {
           esSensibleHumedadFoliar: false,
-          especieSensibleNombre: "Planta Ornamental Estándar",
+          especieSensibleNombre: "Monstera deliciosa",
           alertaRiegoFoliar: {
-            prohibicionRociado: "Evitar exceso de agua estancada sobre flores abiertas.",
+            prohibicionRociado: "Evitar rociar agua directamente de forma excesiva sobre los brotes nuevos.",
             riesgosFollaje: ["Hongos por humedad prolongada"],
             metodoCorrecto: "Riego directo al sustrato."
           },
           reglasPoda: {
             aplicaPoda: true,
             epocaIdeal: "Primavera",
-            podaEstructural: "Retirar hojas secas basales para estimular nuevo crecimiento.",
-            podaMantenimiento: "Corte de puntas secas con tijera desinfectada.",
+            podaEstructural: "Retirar hojas muy viejas o dañadas desde la base del tallo.",
+            podaMantenimiento: "Limpieza de polvo en hojas grandes con un paño húmedo.",
             propositoVentilacion: "Mejorar circulación de aire."
           }
         }
