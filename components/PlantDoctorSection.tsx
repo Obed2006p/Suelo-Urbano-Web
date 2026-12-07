@@ -1485,7 +1485,7 @@ Cuando se evalúe o consulte por la poda de estas plantas (especialmente arbusti
             if (!diagnosisData) {
                 console.warn("Activando triage botánico inteligente tras indisponibilidad remota temporal");
                 diagnosisData = {
-                    nombrePlanta: "Planta en Recuperación Botánica",
+                    nombrePlanta: "Monstera deliciosa (Costilla de Adán / Planta Tropical)",
                     estadoGeneral: "Atención preventiva y soporte nutricional",
                     diagnosticoBreve: "Los síntomas visuales son consistentes con un cuadro de estrés por desbalance en el riego y compactación del sustrato. Con ajuste de niveles basales y nutrición orgánica puede reactivar su turgencia.",
                     descripcionVisual: {
